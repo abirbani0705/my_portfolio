@@ -1,0 +1,41 @@
+:root {
+  /* Core Palette */
+  --butter-yellow: #FFF2A6;
+  --light-cream: #FFF9D9;
+  --warm-yellow: #FFE56B;
+  --vibrant-orange: #F04420;
+  --coral-pink: #FFB2C9;
+  --soft-pink: #F8C7E5;
+  --cyan-blue: #38CBE8;
+  --ink: #292019;
+
+  /* Semantic Surface & Text Tokens */
+  --bg-page: var(--light-cream);
+  --bg-band: var(--butter-yellow);
+  --surface-card: #FFFDF4;
+  --surface-retro: #FFF5FA;
+  --ink-muted: #5A4A3E;
+  --ink-soft: #756152;
+  --border-ink: var(--ink);
+  --border-pink: #F472B6;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-retro: 4px 4px 0 var(--ink);
+  --shadow-retro-lg: 6px 6px 0 var(--ink);
+  --shadow-cyan: 6px 6px 0 var(--cyan-blue);
+  --shadow-orange: 6px 6px 0 var(--vibrant-orange);
+  --shadow-pink: 5px 5px 0 var(--coral-pink);
+
+  /* Layout */
+  --container-max: 1180px;
+  --nav-height: 74px;
+}
