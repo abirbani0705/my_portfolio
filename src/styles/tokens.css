@@ -1,41 +1,188 @@
 :root {
-  /* Core Palette */
-  --butter-yellow: #FFF2A6;
-  --light-cream: #FFF9D9;
-  --warm-yellow: #FFE56B;
-  --vibrant-orange: #F04420;
-  --coral-pink: #FFB2C9;
-  --soft-pink: #F8C7E5;
-  --cyan-blue: #38CBE8;
-  --ink: #292019;
-
-  /* Semantic Surface & Text Tokens */
-  --bg-page: var(--light-cream);
-  --bg-band: var(--butter-yellow);
-  --surface-card: #FFFDF4;
-  --surface-retro: #FFF5FA;
-  --ink-muted: #5A4A3E;
-  --ink-soft: #756152;
-  --border-ink: var(--ink);
-  --border-pink: #F472B6;
+  /* Core + Complementary Palette */
+  --pine-green: #173D32;
+  --pine-deep: #102B23;
+  --pine-soft: #265748;
+  --baby-pink: #F8DCE5;
+  --dusty-pink: #EABBCB;
+  --warm-cream: #FFF5DF;
+  --soft-gold: #F2D68B;
+  --soft-sage: #A9C5B2;
+  --coral-pink: #E98F9F;
+  --pale-mint: #DCEBE1;
+  --burgundy-ink: #521728;
 
   /* Typography */
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-editorial: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-balloon: "Fredoka", "Plus Jakarta Sans", sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
 
-  /* Radii & Shadows */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
-  --shadow-retro: 4px 4px 0 var(--ink);
-  --shadow-retro-lg: 6px 6px 0 var(--ink);
-  --shadow-cyan: 6px 6px 0 var(--cyan-blue);
-  --shadow-orange: 6px 6px 0 var(--vibrant-orange);
-  --shadow-pink: 5px 5px 0 var(--coral-pink);
+  /* Easing & Layout */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-height: 70px;
+  --container-max: 1200px;
+}
 
-  /* Layout */
-  --container-max: 1180px;
-  --nav-height: 74px;
+/* =========================================================
+   DARK THEME — CONTINUOUS PINE GREEN GALAXY ATMOSPHERE
+   (Pine green + soft yellow/gold + light sage + baby pink + cream)
+   ========================================================= */
+:root[data-theme="dark"] {
+  --page-bg: #14362C;
+  --nav-bg: rgba(16, 43, 35, 0.8);
+  --nav-text: var(--baby-pink);
+  --nav-muted: rgba(248, 220, 229, 0.74);
+  --nav-border: rgba(248, 220, 229, 0.16);
+
+  /* Global Text Hierarchy */
+  --text-strong: var(--warm-cream);
+  --text-primary: var(--baby-pink);
+  --text-secondary: var(--soft-sage);
+  --text-accent: var(--coral-pink);
+  --text-gold: var(--soft-gold);
+  --text-muted: rgba(248, 220, 229, 0.78);
+
+  /* Frosted Surface & Glass Borders */
+  --surface-glass: rgba(16, 43, 35, 0.44);
+  --surface-glass-alt: rgba(248, 220, 229, 0.08);
+  --surface-border: rgba(248, 220, 229, 0.22);
+  --surface-border-hover: rgba(242, 214, 139, 0.65);
+
+  /* Pills & Tags */
+  --pill-bg: rgba(248, 220, 229, 0.14);
+  --pill-text: var(--baby-pink);
+  --chip-bg: rgba(220, 235, 225, 0.14);
+  --chip-text: var(--pale-mint);
+
+  /* Primary Buttons */
+  --btn-primary-bg: var(--coral-pink);
+  --btn-primary-text: var(--pine-deep);
+  --btn-primary-hover: var(--baby-pink);
+  --hero-surface: rgba(16, 43, 35, 0.56);
+  --hero-border: rgba(248, 220, 229, 0.28);
+  --hero-name-first: var(--warm-cream);
+  --hero-name-second: var(--coral-pink);
+  --hero-sub: var(--soft-sage);
+  --hero-muted: rgba(248, 220, 229, 0.84);
+  --hero-outline: rgba(248, 220, 229, 0.82);
+
+  /* Inline Animated Domain Accents (Dark) */
+  --domain-c1: #E98F9F;
+  --domain-c2: #F2D68B;
+  --domain-c3: #A9C5B2;
+  --domain-c4: #F8DCE5;
+
+  /* About Dual Blocks */
+  --about-eng-bg: rgba(169, 197, 178, 0.16);
+  --about-cre-bg: rgba(248, 220, 229, 0.14);
+  --about-block-text: var(--warm-cream);
+  --about-block-sub: var(--baby-pink);
+
+  /* Skills Zones */
+  --zone-1-bg: rgba(169, 197, 178, 0.16);
+  --zone-2-bg: rgba(242, 214, 139, 0.14);
+  --zone-3-bg: rgba(248, 220, 229, 0.15);
+  --zone-text: var(--warm-cream);
+  --zone-pill-bg: rgba(16, 43, 35, 0.65);
+  --zone-pill-text: var(--baby-pink);
+
+  /* Creative Studio — Dark Mode Stripes, Bow & Semicircle Ending */
+  --bow-fill: #EABBCB;
+  --bow-band-fill: #F8DCE5;
+  --bow-stroke: #FFF5DF;
+  --cs-stripe-a: rgba(23, 61, 50, 0.92);
+  --cs-stripe-b: rgba(34, 83, 69, 0.92);
+  --cs-body-solid: #15392E;
+  --cs-end-accent: var(--baby-pink);
+  --gfx-frame-border: rgba(248, 220, 229, 0.34);
+
+  /* Footer & Tilt */
+  --footer-bg: rgba(12, 34, 27, 0.68);
+  --footer-text: var(--baby-pink);
+  --footer-sub: var(--soft-sage);
+  --tilt-glow-color: rgba(242, 214, 139, 0.24);
+  --tilt-shadow: 0 20px 44px rgba(7, 20, 16, 0.42);
+}
+
+/* =========================================================
+   LIGHT THEME — CONTINUOUS DREAMY PASTEL SKY ATMOSPHERE
+   (Baby pink + soft beige/cream + very light pastel sage green)
+   ========================================================= */
+:root[data-theme="light"] {
+  --page-bg: #FCF0F4;
+  --nav-bg: rgba(252, 243, 244, 0.84);
+  --nav-text: var(--pine-green);
+  --nav-muted: rgba(23, 61, 50, 0.72);
+  --nav-border: rgba(23, 61, 50, 0.14);
+
+  /* Global Text Hierarchy */
+  --text-strong: var(--pine-deep);
+  --text-primary: var(--pine-green);
+  --text-secondary: #2B5E4F;
+  --text-accent: #B84D65;
+  --text-gold: #8C6D24;
+  --text-muted: rgba(23, 61, 50, 0.78);
+
+  /* Frosted Pastel Surfaces */
+  --surface-glass: rgba(255, 255, 255, 0.56);
+  --surface-glass-alt: rgba(248, 220, 229, 0.34);
+  --surface-border: rgba(23, 61, 50, 0.16);
+  --surface-border-hover: rgba(184, 77, 101, 0.52);
+
+  /* Pills & Tags */
+  --pill-bg: rgba(233, 143, 159, 0.26);
+  --pill-text: var(--pine-deep);
+  --chip-bg: rgba(23, 61, 50, 0.08);
+  --chip-text: var(--pine-deep);
+
+  /* Primary Buttons */
+  --btn-primary-bg: var(--pine-green);
+  --btn-primary-text: var(--warm-cream);
+  --btn-primary-hover: var(--pine-soft);
+  --hero-surface: rgba(255, 255, 255, 0.66);
+  --hero-border: rgba(23, 61, 50, 0.2);
+  --hero-name-first: var(--pine-deep);
+  --hero-name-second: #B84D65;
+  --hero-sub: #2B5E4F;
+  --hero-muted: rgba(23, 61, 50, 0.82);
+  --hero-outline: rgba(23, 61, 50, 0.74);
+
+  /* Inline Animated Domain Accents (Light) */
+  --domain-c1: #B84D65;
+  --domain-c2: #256652;
+  --domain-c3: #8C5B1A;
+  --domain-c4: #173D32;
+
+  /* About Dual Blocks */
+  --about-eng-bg: rgba(220, 235, 225, 0.76);
+  --about-cre-bg: rgba(248, 220, 229, 0.76);
+  --about-block-text: var(--pine-deep);
+  --about-block-sub: var(--pine-green);
+
+  /* Skills Zones */
+  --zone-1-bg: rgba(220, 235, 225, 0.74);
+  --zone-2-bg: rgba(255, 245, 223, 0.8);
+  --zone-3-bg: rgba(248, 220, 229, 0.74);
+  --zone-text: var(--pine-deep);
+  --zone-pill-bg: rgba(255, 255, 255, 0.78);
+  --zone-pill-text: var(--pine-deep);
+
+  /* Creative Studio — Light Mode Stripes, Bow & Semicircle Ending */
+  --bow-fill: #F8DCE5;
+  --bow-band-fill: #F8DCE5;
+  --bow-stroke: #2B5E4F;
+  --cs-stripe-a: #FFF5DF;
+  --cs-stripe-b: #DCEBE1;
+  --cs-body-solid: #FBEAF0;
+  --cs-end-accent: var(--pine-green);
+  --gfx-frame-border: rgba(23, 61, 50, 0.28);
+
+  /* Footer & Tilt */
+  --footer-bg: rgba(255, 245, 223, 0.45);
+  --footer-text: var(--pine-green);
+  --footer-sub: var(--pine-soft);
+  --tilt-glow-color: rgba(23, 61, 50, 0.15);
+  --tilt-shadow: 0 18px 38px rgba(23, 61, 50, 0.14);
 }

@@ -1,59 +1,88 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Navbar from "./components/Navbar.jsx";
-import WelcomeDialog from "./components/WelcomeDialog.jsx";
-import SystemToast from "./components/SystemToast.jsx";
-import FloatingStatusPanel from "./components/FloatingStatusPanel.jsx";
 import CustomCursor from "./components/CustomCursor.jsx";
-import Hero from "./sections/Hero.jsx";
-import About from "./sections/About.jsx";
-import Engineering from "./sections/Engineering.jsx";
-import CreativeStudio from "./sections/CreativeStudio.jsx";
-import Community from "./sections/Community.jsx";
-import Contact from "./sections/Contact.jsx";
-import { profile } from "./data/profile.js";
+import Footer from "./components/Footer.jsx";
+import HeroSection from "./sections/HeroSection.jsx";
+import AboutSection from "./sections/AboutSection.jsx";
+import WorkSection from "./sections/WorkSection.jsx";
+import ExperienceSection from "./sections/ExperienceSection.jsx";
+import SkillsSection from "./sections/SkillsSection.jsx";
+import EducationSection from "./sections/EducationSection.jsx";
+import CreativeStudioSection from "./sections/CreativeStudioSection.jsx";
+import ContactSection from "./sections/ContactSection.jsx";
+import { siteConfig } from "./data/siteConfig.js";
+import { translations } from "./data/translations.js";
+import { animatedDomains } from "./data/domains.js";
+import { workContent } from "./data/workProjects.js";
+import { skillsContent } from "./data/skillsData.js";
+import { experienceContent, educationContent } from "./data/experience.js";
+import { creativeStudioContent } from "./data/creativeGallery.js";
 
-const SECTION_IDS = [
+const THEME_STORAGE_KEY = "abir_portfolio_theme";
+const LANG_STORAGE_KEY = "abir_portfolio_lang";
+
+const OBSERVED_SECTIONS = [
   "home",
   "about",
-  "engineering",
+  "work",
+  "experience",
+  "skills",
+  "education",
   "creative-studio",
-  "beyond-the-screen",
   "contact",
 ];
 
-const WELCOME_STORAGE_KEY = "abir_portfolio_welcome_seen";
-
 export default function App() {
-  const [activeSection, setActiveSection] = useState("home");
-  const [welcomeOpen, setWelcomeOpen] = useState(() => {
+  const [theme, setTheme] = useState(() => {
     try {
-      return !sessionStorage.getItem(WELCOME_STORAGE_KEY);
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "light" || saved === "dark") return saved;
     } catch {
-      return true;
+      // ignore storage errors
     }
+    return "dark";
   });
-  const [toastMessage, setToastMessage] = useState("");
-  const toastTimerRef = useRef(null);
 
-  const showToast = useCallback((msg) => {
-    setToastMessage(msg);
-    if (toastTimerRef.current) {
-      window.clearTimeout(toastTimerRef.current);
+  const [lang, setLang] = useState(() => {
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === "en" || saved === "fr") return saved;
+    } catch {
+      // ignore storage errors
     }
-    toastTimerRef.current = window.setTimeout(() => {
-      setToastMessage("");
-    }, 3400);
-  }, []);
+    return "en";
+  });
+
+  const [activeSection, setActiveSection] = useState("home");
+  const [checkingCv, setCheckingCv] = useState(false);
+  const [cvFeedback, setCvFeedback] = useState("");
+  const feedbackTimerRef = useRef(null);
 
   useEffect(() => {
-    return () => {
-      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    };
-  }, []);
+    document.documentElement.dataset.theme = theme;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#173D32" : "#FFF5DF");
+    }
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
 
   useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
-    if (elements.length === 0) return undefined;
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // ignore storage errors
+    }
+  }, [lang]);
+
+  useEffect(() => {
+    const nodes = OBSERVED_SECTIONS.map((id) => document.getElementById(id)).filter(Boolean);
+    if (nodes.length === 0) return undefined;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -64,100 +93,105 @@ export default function App() {
           setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: "-20% 0px -55% 0px", threshold: [0.1, 0.3, 0.5] }
+      { rootMargin: "-22% 0px -56% 0px", threshold: [0.1, 0.35, 0.6] }
     );
 
-    elements.forEach((el) => observer.observe(el));
+    nodes.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  const dismissWelcome = useCallback(() => {
-    setWelcomeOpen(false);
-    try {
-      sessionStorage.setItem(WELCOME_STORAGE_KEY, "1");
-    } catch {
-      // ignore storage restrictions
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current) window.clearTimeout(feedbackTimerRef.current);
+    };
+  }, []);
+
+  const t = translations[lang] || translations.en;
+  const domains = animatedDomains[lang] || animatedDomains.en;
+  const work = workContent[lang] || workContent.en;
+  const exp = experienceContent[lang] || experienceContent.en;
+  const skills = skillsContent[lang] || skillsContent.en;
+  const edu = educationContent[lang] || educationContent.en;
+  const creative = creativeStudioContent[lang] || creativeStudioContent.en;
+
+  const showCvFeedback = useCallback((msg) => {
+    setCvFeedback(msg);
+    if (feedbackTimerRef.current) window.clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = window.setTimeout(() => setCvFeedback(""), 4500);
+  }, []);
+
+  const handleNavigate = useCallback((sectionId) => {
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActiveSection(sectionId);
     }
   }, []);
 
-  const navigateToSection = useCallback(
-    (sectionId, label) => {
-      const target = document.getElementById(sectionId);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        setActiveSection(sectionId);
-        if (label) {
-          showToast(`NAVIGATED → ${label}`);
-        }
+  const handleDownloadCv = useCallback(async () => {
+    setCheckingCv(true);
+    try {
+      const res = await fetch(siteConfig.cvPath, { method: "HEAD" });
+      const contentType = res.headers.get("content-type") || "";
+      if (res.ok && contentType.toLowerCase().includes("pdf")) {
+        const link = document.createElement("a");
+        link.href = siteConfig.cvPath;
+        link.download = siteConfig.cvFileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showCvFeedback(t.hero.cvDownloadNote);
+      } else {
+        showCvFeedback(t.hero.cvMissingNote);
       }
-    },
-    [showToast]
-  );
-
-  const handleStartTour = useCallback(() => {
-    dismissWelcome();
-    navigateToSection("about", "About Me");
-  }, [dismissWelcome, navigateToSection]);
+    } catch {
+      showCvFeedback(t.hero.cvMissingNote);
+    } finally {
+      setCheckingCv(false);
+    }
+  }, [showCvFeedback, t.hero.cvDownloadNote, t.hero.cvMissingNote]);
 
   return (
-    <div className="app-shell">
+    <div className="portfolio-app">
       <CustomCursor />
-      <a className="skip-link" href="#about">
-        Skip to content
-      </a>
 
       <Navbar
         activeSection={activeSection}
-        onNavigate={navigateToSection}
-        onOpenWelcome={() => setWelcomeOpen(true)}
+        onNavigate={handleNavigate}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+        lang={lang}
+        onChangeLang={setLang}
+        onDownloadCv={handleDownloadCv}
+        checkingCv={checkingCv}
+        t={t.nav}
       />
 
       <main>
-        <Hero onNavigate={navigateToSection} />
-        <About />
-        <Engineering />
-        <CreativeStudio onNotify={showToast} />
-        <Community />
-        <Contact onNotify={showToast} />
+        <HeroSection
+          t={t.hero}
+          domains={domains}
+          onExploreWork={() => handleNavigate("work")}
+          cvFeedback={cvFeedback}
+          theme={theme}
+        />
+
+        <AboutSection t={t.about} />
+
+        <WorkSection t={work} />
+
+        <ExperienceSection t={exp} />
+
+        <SkillsSection t={skills} />
+
+        <EducationSection t={edu} />
+
+        <CreativeStudioSection t={creative} />
+
+        <ContactSection t={t.contact} />
       </main>
 
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <div className="footer-brand">
-            <span className="brand-monogram" aria-hidden="true">AB</span>
-            <div>
-              <strong>{profile.name}</strong>
-              <p>{profile.tagline}</p>
-            </div>
-          </div>
-
-          <div className="footer-right">
-            <span className="mono-badge">
-              © {new Date().getFullYear()} {profile.name} · TUNISIA
-            </span>
-            <button
-              type="button"
-              className="retro-btn retro-btn-small"
-              onClick={() => setWelcomeOpen(true)}
-            >
-              WELCOME.EXE
-            </button>
-          </div>
-        </div>
-      </footer>
-
-      <WelcomeDialog
-        isOpen={welcomeOpen}
-        onClose={dismissWelcome}
-        onStartTour={handleStartTour}
-      />
-
-      <SystemToast
-        message={toastMessage}
-        onDismiss={() => setToastMessage("")}
-      />
-
-      <FloatingStatusPanel onOpenWelcome={() => setWelcomeOpen(true)} />
+      <Footer t={t.footer} />
     </div>
   );
 }

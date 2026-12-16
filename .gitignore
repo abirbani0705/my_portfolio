@@ -1,3 +1,7 @@
 node_modules
 dist
 .vercel
+screenshots_vds/**/*.mp4
+screenshots_vds/**/*.MP4
+screenshots_vds/**/*.mov
+screenshots_vds/**/*.MOV
