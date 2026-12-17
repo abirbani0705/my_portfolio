@@ -97,10 +97,10 @@ export default function CreativeStudioSection({ t }) {
             {/* Top-left cell: Content Creation label + MY */}
             <div className="cs-cell-my">
               <span className="cs-cluster-pill pill-tl">{t.floatingLabels.topLeft}</span>
-              <BalloonWord word="MY" width={148} idSuffix="my" />
+              <BalloonWord word="MY" width={175} idSuffix="my" />
             </div>
 
-            {/* Center spanning both rows: Transparent Sticker between MY & CREATIVE, extending beside SIDE */}
+            {/* Center spanning both rows: Compact Decorative Sticker between MY & CREATIVE, extending beside SIDE */}
             <div className="cs-cell-sticker">
               <img
                 src={siteConfig.creativePhotoSrc}
@@ -112,7 +112,7 @@ export default function CreativeStudioSection({ t }) {
             {/* Top-right cell: Media Management label + CREATIVE */}
             <div className="cs-cell-creative">
               <span className="cs-cluster-pill pill-tr">{t.floatingLabels.topRight}</span>
-              <BalloonWord word="CREATIVE" width={436} idSuffix="creative" />
+              <BalloonWord word="CREATIVE" width={515} idSuffix="creative" />
             </div>
 
             {/* Bottom-left cell beside lower half of sticker: Video Editing */}
@@ -122,7 +122,7 @@ export default function CreativeStudioSection({ t }) {
 
             {/* Bottom-right cell directly to the right of lower half of sticker: SIDE + Graphic Design */}
             <div className="cs-cell-side">
-              <BalloonWord word="SIDE" width={220} idSuffix="side" />
+              <BalloonWord word="SIDE" width={260} idSuffix="side" />
               <span className="cs-cluster-pill pill-br">{t.floatingLabels.bottomRight}</span>
             </div>
           </div>

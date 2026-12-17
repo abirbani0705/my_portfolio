@@ -1,14 +1,16 @@
-import microtrotVideo from "../../screenshots_vds/micro trotoir/microtrotoff.MP4";
+import { getVideoByFolder } from "./videoAssets.js";
 
-import goraReel1 from "../../screenshots_vds/reelsgora/gorareel1.MP4";
-import goraReel2 from "../../screenshots_vds/reelsgora/gorareel2.MOV";
-import goraReel3 from "../../screenshots_vds/reelsgora/gorareel3.MP4";
+const microtrotVideo = getVideoByFolder("micro trotoir", "microtrotoff");
 
-import freelanceReel1 from "../../screenshots_vds/freelancereels/freelance1.MOV";
-import freelanceReel2 from "../../screenshots_vds/freelancereels/freelance2.MOV";
-import freelanceReel3 from "../../screenshots_vds/freelancereels/freelance3.MP4";
+const goraReel1 = getVideoByFolder("reelsgora", "gorareel1");
+const goraReel2 = getVideoByFolder("reelsgora", "gorareel2");
+const goraReel3 = getVideoByFolder("reelsgora", "gorareel3");
 
-import proudVideo from "../../screenshots_vds/THINGS I'M PROUD OF/THINGS I'M PROUD OF.MOV";
+const freelanceReel1 = getVideoByFolder("freelancereels", "freelance1");
+const freelanceReel2 = getVideoByFolder("freelancereels", "freelance2");
+const freelanceReel3 = getVideoByFolder("freelancereels", "freelance3");
+
+const proudVideo = getVideoByFolder("THINGS I'M PROUD OF");
 
 import perfum1 from "../../screenshots_vds/perfums/Screenshot 2026-12-16 005309.png";
 import perfum2 from "../../screenshots_vds/perfums/Screenshot 2026-12-16 005316.png";

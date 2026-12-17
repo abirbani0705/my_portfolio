@@ -12,7 +12,7 @@ export function BalloonWord({ word, width = 220, idSuffix }) {
 
   return (
     <svg
-      viewBox={`0 0 ${width} 104`}
+      viewBox={`0 0 ${width} 112`}
       className="balloon-word-svg"
       role="img"
       aria-label={word}
@@ -20,8 +20,8 @@ export function BalloonWord({ word, width = 220, idSuffix }) {
       <defs>
         <linearGradient id={gradId} x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#FFF2F7" />
-          <stop offset="30%" stopColor="#FFD7E7" />
-          <stop offset="74%" stopColor="#F294B8" />
+          <stop offset="28%" stopColor="#FFD7E7" />
+          <stop offset="72%" stopColor="#F294B8" />
           <stop offset="100%" stopColor="#D7608C" />
         </linearGradient>
 
@@ -54,14 +54,14 @@ export function BalloonWord({ word, width = 220, idSuffix }) {
 
       {/* Subtle 3D Extruded Depth */}
       <g transform="translate(3, 5)" aria-hidden="true">
-        <text x="50%" y="80" textAnchor="middle" className="balloon-word-text balloon-stroke">
+        <text x="50%" y="86" textAnchor="middle" className="balloon-word-text balloon-stroke">
           {word}
         </text>
       </g>
 
       {/* Crisp Burgundy Outline */}
       <g aria-hidden="true">
-        <text x="50%" y="80" textAnchor="middle" className="balloon-word-text balloon-stroke">
+        <text x="50%" y="86" textAnchor="middle" className="balloon-word-text balloon-stroke">
           {word}
         </text>
       </g>
@@ -70,7 +70,7 @@ export function BalloonWord({ word, width = 220, idSuffix }) {
       <g filter={`url(#${filterId})`}>
         <text
           x="50%"
-          y="80"
+          y="86"
           textAnchor="middle"
           className="balloon-word-text"
           fill={`url(#${gradId})`}

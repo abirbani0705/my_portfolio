@@ -1,5 +1,7 @@
-import rehlaVideo from "../../screenshots_vds/rehla/rehla.MP4";
-import supertounsiVideo from "../../screenshots_vds/suppertounsi/Screen Recording 2026-12-16 001342.mp4";
+import { getVideoByFolder } from "./videoAssets.js";
+
+const rehlaVideo = getVideoByFolder("rehla", "rehla");
+const supertounsiVideo = getVideoByFolder("suppertounsi");
 
 import gns3_1 from "../../screenshots_vds/gns3/Screenshot 2026-12-16 001718.png";
 import gns3_2 from "../../screenshots_vds/gns3/Screenshot 2026-12-16 001744.png";
