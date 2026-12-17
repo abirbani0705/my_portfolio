@@ -32,6 +32,7 @@ export const workContent = {
       screenshots: "See Screenshots",
       video: "Watch Video",
       sourceCode: "View Source Code",
+      liveDemo: "Live Demo",
       unavailable: "Media Unavailable",
     },
     projects: [
@@ -142,6 +143,44 @@ export const workContent = {
         screenshots: BATI_SCREENSHOTS,
         repoUrl: "",
       },
+      {
+        id: "credit-risk",
+        name: "Credit Risk Scoring",
+        context: "Machine Learning · Deployed App",
+        shortDescription:
+          "Credit risk scoring classification pipeline built with CRISP-DM on the German Credit dataset and deployed as a public Streamlit web app.",
+        fullDescription:
+          "Scoring du risque de crédit : modèle de classification et application web Streamlit. Built an end-to-end Machine Learning pipeline using the CRISP-DM methodology on the German Credit dataset (1,000 clients, 70/30 class imbalance) to predict credit default risk and deployed it publicly on Streamlit.",
+        purposeFeatures: [
+          "Full CRISP-DM pipeline with leak-free data cleaning, feature engineering, and preprocessing.",
+          "Compared Logistic Regression, Random Forest, and Support Vector Machine (SVM) via 5-fold cross-validation.",
+          "Selected SVM using a business-cost-oriented evaluation criterion, achieving a 0.785 ROC-AUC score.",
+          "Reached 78% recall for bad payers (detecting 47 out of 60 bad payers in a 200-client test set) and deployed on Streamlit.",
+        ],
+        contribution:
+          "Engineered the complete Machine Learning pipeline from preprocessing and model benchmarking to business-cost optimization and public Streamlit Cloud deployment.",
+        technologies: [
+          "Python",
+          "Scikit-learn",
+          "Pandas",
+          "Machine Learning",
+          "Streamlit",
+          "Git",
+          "GitHub",
+          "CRISP-DM",
+        ],
+        mlMetrics: [
+          { label: "Dataset", value: "1,000 clients (70/30)" },
+          { label: "Selected Model", value: "SVM (5-Fold CV)" },
+          { label: "ROC-AUC", value: "0.785" },
+          { label: "Bad-Payer Recall", value: "78% (47/60 test)" },
+        ],
+        resourceType: "source",
+        videoSrc: "",
+        screenshots: [],
+        liveDemoUrl: "https://credit-risk-app-abirbani.streamlit.app/",
+        repoUrl: "https://github.com/abirbani0705/credit-risk-app",
+      },
     ],
   },
   fr: {
@@ -158,6 +197,7 @@ export const workContent = {
       screenshots: "Voir les captures",
       video: "Voir la vidéo",
       sourceCode: "Voir le code source",
+      liveDemo: "Démo Live",
       unavailable: "Média indisponible",
     },
     projects: [
@@ -267,6 +307,44 @@ export const workContent = {
         videoSrc: "",
         screenshots: BATI_SCREENSHOTS,
         repoUrl: "",
+      },
+      {
+        id: "credit-risk",
+        name: "Credit Risk Scoring — Classification Machine Learning & Application Web Streamlit",
+        context: "Machine Learning · App Déployée",
+        shortDescription:
+          "Scoring du risque de crédit selon la méthodologie CRISP-DM sur le jeu German Credit, déployé en application web publique Streamlit.",
+        fullDescription:
+          "Scoring du risque de crédit : modèle de classification et application web Streamlit. Conception d'un pipeline Machine Learning complet selon CRISP-DM sur le dataset German Credit (1 000 clients, classes déséquilibrées 70/30) et déploiement public sous Streamlit.",
+        purposeFeatures: [
+          "Pipeline CRISP-DM complet avec nettoyage, feature engineering et prétraitement sans fuite de données.",
+          "Comparaison de Régression Logistique, Random Forest et Support Vector Machine (SVM) par validation croisée à 5 plis.",
+          "Sélection du modèle SVM selon un critère de coût métier avec un score ROC-AUC de 0,785.",
+          "Rappel de 78 % sur les mauvais payeurs (47 détectés sur 60 dans un test de 200 clients) et déploiement public Streamlit.",
+        ],
+        contribution:
+          "Réalisation complète du pipeline Machine Learning, de la préparation des données à l'évaluation orientée coût métier et au déploiement public sur Streamlit.",
+        technologies: [
+          "Python",
+          "Scikit-learn",
+          "Pandas",
+          "Machine Learning",
+          "Streamlit",
+          "Git",
+          "GitHub",
+          "CRISP-DM",
+        ],
+        mlMetrics: [
+          { label: "Jeu de données", value: "1 000 clients (70/30)" },
+          { label: "Modèle retenu", value: "SVM (CV 5-fold)" },
+          { label: "Score ROC-AUC", value: "0.785" },
+          { label: "Rappel défauts", value: "78% (47/60 test)" },
+        ],
+        resourceType: "source",
+        videoSrc: "",
+        screenshots: [],
+        liveDemoUrl: "https://credit-risk-app-abirbani.streamlit.app/",
+        repoUrl: "https://github.com/abirbani0705/credit-risk-app",
       },
     ],
   },

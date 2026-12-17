@@ -29,12 +29,13 @@ export default function ProjectDetailModal({ project, t, onClose }) {
 
   if (!project) return null;
 
+  const hasLiveDemo = Boolean(project.liveDemoUrl);
   const hasVideo = project.resourceType === "video" && Boolean(project.videoSrc);
   const hasScreenshots =
     project.resourceType === "screenshots" &&
     Array.isArray(project.screenshots) &&
     project.screenshots.length > 0;
-  const hasSource = project.resourceType === "source" && Boolean(project.repoUrl);
+  const hasSource = Boolean(project.repoUrl);
 
   return (
     <div
@@ -65,6 +66,17 @@ export default function ProjectDetailModal({ project, t, onClose }) {
 
         <p className="modal-summary">{project.fullDescription}</p>
 
+        {Array.isArray(project.mlMetrics) && project.mlMetrics.length > 0 && (
+          <div className="modal-metrics-grid" aria-label="Model evaluation metrics">
+            {project.mlMetrics.map((metric) => (
+              <div key={metric.label} className="modal-metric-box">
+                <span className="modal-metric-label">{metric.label}</span>
+                <strong className="modal-metric-value">{metric.value}</strong>
+              </div>
+            ))}
+          </div>
+        )}
+
         <div className="modal-two-cols">
           <div className="modal-details-block">
             <h4>{t.purposeHeading}</h4>
@@ -88,8 +100,20 @@ export default function ProjectDetailModal({ project, t, onClose }) {
           </div>
         </div>
 
-        {/* Action Row: Secondary Resource Button */}
+        {/* Action Row: Live Demo, Video, Screenshots & GitHub Source Code */}
         <div className="modal-action-bar">
+          {hasLiveDemo && (
+            <a
+              href={project.liveDemoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-resource-action is-demo-primary"
+            >
+              <ExternalLink size={16} aria-hidden="true" />
+              <span>{t.resourceButtons.liveDemo}</span>
+            </a>
+          )}
+
           {hasVideo && (
             <button
               type="button"
@@ -119,7 +143,7 @@ export default function ProjectDetailModal({ project, t, onClose }) {
               href={project.repoUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-resource-action"
+              className={`btn-resource-action ${hasLiveDemo ? "is-secondary-link" : ""}`}
             >
               <GitHubSmallIcon />
               <span>{t.resourceButtons.sourceCode}</span>
@@ -127,7 +151,7 @@ export default function ProjectDetailModal({ project, t, onClose }) {
             </a>
           )}
 
-          {!hasVideo && !hasScreenshots && !hasSource && (
+          {!hasLiveDemo && !hasVideo && !hasScreenshots && !hasSource && (
             <button type="button" className="btn-resource-action" disabled>
               <span>{t.resourceButtons.unavailable}</span>
             </button>

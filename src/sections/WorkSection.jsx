@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import TiltSurface from "../components/TiltSurface.jsx";
 import ProjectDetailModal from "../components/ProjectDetailModal.jsx";
 
@@ -53,7 +53,19 @@ export default function WorkSection({ t }) {
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </button>
 
-                {project.id === "trackflow" && project.repoUrl && (
+                {project.liveDemoUrl && (
+                  <a
+                    href={project.liveDemoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="work-demo-chip"
+                  >
+                    <ExternalLink size={14} aria-hidden="true" />
+                    <span>{t.resourceButtons.liveDemo}</span>
+                  </a>
+                )}
+
+                {project.repoUrl && (
                   <a
                     href={project.repoUrl}
                     target="_blank"

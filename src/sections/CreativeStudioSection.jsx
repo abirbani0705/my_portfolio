@@ -3,7 +3,7 @@ import { ArrowRight, Film, Maximize2, X, ExternalLink } from "lucide-react";
 import { siteConfig } from "../data/siteConfig.js";
 import TiltSurface from "../components/TiltSurface.jsx";
 import RibbonBowDivider from "../components/RibbonBowDivider.jsx";
-import BalloonTitleSvg from "../components/BalloonTitleSvg.jsx";
+import { BalloonWord } from "../components/BalloonTitleSvg.jsx";
 
 function InstagramIcon() {
   return (
@@ -85,7 +85,7 @@ export default function CreativeStudioSection({ t }) {
       {/* A. Hand-drawn Bow Separator transitioning from Education into Creative Studio */}
       <RibbonBowDivider />
 
-      {/* B. Exclusive Full-Width Striped Entrance + Rainbow Balloon Title + Sticker Portrait */}
+      {/* B. Exclusive Full-Width Striped Entrance: MY [Sticker] CREATIVE / SIDE */}
       <div className="cs-striped-entrance">
         <div className="container cs-entrance-container">
           <span className="cs-entrance-eyebrow">{t.eyebrow}</span>
@@ -93,33 +93,37 @@ export default function CreativeStudioSection({ t }) {
             {t.heroTitle}
           </h2>
 
-          <div className="cs-sticker-stage">
-            {/* Playfully scattered activity labels around title & portrait */}
-            <span className="cs-scatter-label scatter-tl">{t.floatingLabels.topLeft}</span>
-            <span className="cs-scatter-label scatter-bl">{t.floatingLabels.bottomLeft}</span>
-            <span className="cs-scatter-label scatter-tr">{t.floatingLabels.topRight}</span>
-            <span className="cs-scatter-label scatter-br">{t.floatingLabels.bottomRight}</span>
-
-            {/* Decorative sparkles */}
-            <svg viewBox="0 0 24 24" className="poster-spark spark-left" aria-hidden="true">
-              <path fill="currentColor" d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2Z" />
-            </svg>
-            <svg viewBox="0 0 24 24" className="poster-spark spark-right" aria-hidden="true">
-              <path fill="currentColor" d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2Z" />
-            </svg>
-
-            {/* Two-line curved 3D inflated baby-pink balloon title */}
-            <div className="cs-balloon-title-wrap">
-              <BalloonTitleSvg line1="MY CREATIVE" line2="SIDE" />
+          <div className="cs-editorial-lockup">
+            {/* Top-left cell: Content Creation label + MY */}
+            <div className="cs-cell-my">
+              <span className="cs-cluster-pill pill-tl">{t.floatingLabels.topLeft}</span>
+              <BalloonWord word="MY" width={148} idSuffix="my" />
             </div>
 
-            {/* Transparent sticker portrait placed cleanly below & slightly right (NOT covering the words) */}
-            <div className="creative-sticker-below-right">
+            {/* Center spanning both rows: Transparent Sticker between MY & CREATIVE, extending beside SIDE */}
+            <div className="cs-cell-sticker">
               <img
                 src={siteConfig.creativePhotoSrc}
                 alt={t.photoAlt}
                 className="creative-sticker-img"
               />
+            </div>
+
+            {/* Top-right cell: Media Management label + CREATIVE */}
+            <div className="cs-cell-creative">
+              <span className="cs-cluster-pill pill-tr">{t.floatingLabels.topRight}</span>
+              <BalloonWord word="CREATIVE" width={436} idSuffix="creative" />
+            </div>
+
+            {/* Bottom-left cell beside lower half of sticker: Video Editing */}
+            <div className="cs-cell-bl">
+              <span className="cs-cluster-pill pill-bl">{t.floatingLabels.bottomLeft}</span>
+            </div>
+
+            {/* Bottom-right cell directly to the right of lower half of sticker: SIDE + Graphic Design */}
+            <div className="cs-cell-side">
+              <BalloonWord word="SIDE" width={220} idSuffix="side" />
+              <span className="cs-cluster-pill pill-br">{t.floatingLabels.bottomRight}</span>
             </div>
           </div>
         </div>

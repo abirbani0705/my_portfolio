@@ -62,7 +62,7 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#173D32" : "#FFF5DF");
+      metaTheme.setAttribute("content", theme === "dark" ? "#431623" : "#FFD7E7");
     }
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);
