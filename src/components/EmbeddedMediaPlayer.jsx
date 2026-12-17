@@ -3,22 +3,22 @@ import { ExternalLink } from "lucide-react";
 import { ensureInstagramEmbedProcessed } from "../utils/instagramEmbed.js";
 
 /**
- * Unified Embedded Media Player
- * -----------------------------
+ * Unified Embedded Media Player (Mode 2 Modal & YouTube/LinkedIn Embeds)
+ * ----------------------------------------------------------------------
  * Renders inside the portfolio without forcing visitors off-site:
- * - Instagram Reels: official blockquote.instagram-media + singleton embed.js
+ * - Instagram Reels: official captioned blockquote.instagram-media + singleton embed.js
  * - YouTube (incl. Unlisted): responsive youtube-nocookie iframe
  * - LinkedIn: official LinkedIn embed iframe
- * - Local dev fallback: native HTML5 <video> when screenshots_vds media is present
+ * - Direct video fallback: native HTML5 <video> when local/hosted direct MP4 is present
  */
 export default function EmbeddedMediaPlayer({
   media,
   title,
   orientation = "horizontal",
-  externalFallbackLabel = "Open original post",
+  externalFallbackLabel = "Watch Reel",
 }) {
   const embed = media?.embed || null;
-  const localSrc = media?.localSrc || "";
+  const directSrc = media?.directSrc || media?.localSrc || "";
 
   useEffect(() => {
     if (embed?.platform === "instagram") {
@@ -32,13 +32,32 @@ export default function EmbeddedMediaPlayer({
         <blockquote
           key={embed.permalink}
           className="instagram-media"
+          data-instgrm-captioned=""
           data-instgrm-permalink={`${embed.permalink}?utm_source=ig_embed&utm_campaign=loading`}
           data-instgrm-version="14"
+          style={{
+            background: "#FFFFFF",
+            border: 0,
+            borderRadius: "14px",
+            boxShadow: "0 8px 24px rgba(0, 0, 0, 0.16)",
+            margin: "0 auto",
+            maxWidth: "390px",
+            minWidth: "280px",
+            padding: 0,
+            width: "100%",
+          }}
         >
-          <a href={embed.permalink} target="_blank" rel="noreferrer" className="embed-fallback-link">
-            <span>{title} — {embed.label}</span>
-            <ExternalLink size={14} aria-hidden="true" />
-          </a>
+          <div style={{ padding: "16px", textAlign: "center" }}>
+            <a
+              href={embed.permalink}
+              target="_blank"
+              rel="noreferrer"
+              className="embed-fallback-link"
+            >
+              <span>{title} — Instagram</span>
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          </div>
         </blockquote>
       </div>
     );
@@ -73,10 +92,10 @@ export default function EmbeddedMediaPlayer({
     );
   }
 
-  if (localSrc) {
+  if (directSrc) {
     return (
       <video
-        src={localSrc}
+        src={`${directSrc}#t=0.1`}
         controls
         playsInline
         preload="metadata"
@@ -89,9 +108,8 @@ export default function EmbeddedMediaPlayer({
   }
 
   return (
-    <a href={embed?.permalink || "#"} target="_blank" rel="noreferrer" className="embed-fallback-link">
-      <span>{externalFallbackLabel}</span>
-      <ExternalLink size={14} aria-hidden="true" />
-    </a>
+    <span className="video-empty-note">
+      {externalFallbackLabel}
+    </span>
   );
 }

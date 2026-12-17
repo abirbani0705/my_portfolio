@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ArrowRight, Film, Maximize2, Play, X, ExternalLink } from "lucide-react";
+import { ArrowRight, Film, Maximize2, X, ExternalLink } from "lucide-react";
 import { siteConfig } from "../data/siteConfig.js";
 import TiltSurface from "../components/TiltSurface.jsx";
 import RibbonBowDivider from "../components/RibbonBowDivider.jsx";
@@ -24,16 +24,17 @@ function VideoSlot({
   missingText,
   onEnlarge,
   enlargeLabel,
-  playLabel = "Play Video",
 }) {
-  const localSrc = media?.localSrc || src || "";
+  const directSrc = media?.directSrc || media?.localSrc || src || "";
   const embed = media?.embed || null;
+  const expectedFile = media?.expectedFileName || "";
 
-  if (localSrc) {
+  // Mode 1 (Default Card View): Native HTML5 <video> paused on frame 1 with inline Play/Pause
+  if (directSrc) {
     return (
       <div className={`creative-video-frame orientation-${orientation}`}>
         <video
-          src={localSrc}
+          src={`${directSrc}#t=0.1`}
           controls
           playsInline
           preload="metadata"
@@ -55,29 +56,53 @@ function VideoSlot({
     );
   }
 
-  if (embed) {
+  // Inline YouTube player in gallery card when local file isn't in production bundle
+  if (embed?.platform === "youtube") {
     return (
-      <button
-        type="button"
-        onClick={onEnlarge}
-        className={`creative-video-frame creative-embed-cover orientation-${orientation}`}
-        aria-label={`${playLabel}: ${title}`}
-      >
-        <span className="embed-cover-badge">{embed.label}</span>
-        <span className="embed-cover-play" aria-hidden="true">
-          <Play size={22} fill="currentColor" />
-        </span>
-        <span className="embed-cover-title">{title}</span>
-        <span className="embed-cover-action">{playLabel}</span>
-      </button>
+      <div className={`creative-video-frame orientation-${orientation}`}>
+        <iframe
+          src={embed.embedUrl}
+          title={title}
+          className="embed-iframe-player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          loading="lazy"
+        />
+        {onEnlarge && (
+          <button
+            type="button"
+            className="reel-enlarge-btn"
+            onClick={onEnlarge}
+            aria-label={`${enlargeLabel}: ${title}`}
+          >
+            <Maximize2 size={13} aria-hidden="true" />
+            <span>{enlargeLabel}</span>
+          </button>
+        )}
+      </div>
     );
   }
 
+  // Honest missing direct video state (NO fake Instagram "See Reel" card preview)
   return (
     <div className={`creative-video-empty orientation-${orientation}`}>
       <Film size={24} aria-hidden="true" />
       <span className="video-empty-title">{title}</span>
-      <span className="video-empty-note">{missingText}</span>
+      <span className="video-empty-note">
+        {missingText} {expectedFile || "video file"}
+      </span>
+      {onEnlarge && embed?.platform === "instagram" && (
+        <button
+          type="button"
+          className="reel-enlarge-btn is-inline-fallback"
+          onClick={onEnlarge}
+          aria-label={`${enlargeLabel}: ${title}`}
+        >
+          <Maximize2 size={13} aria-hidden="true" />
+          <span>{enlargeLabel}</span>
+        </button>
+      )}
     </div>
   );
 }

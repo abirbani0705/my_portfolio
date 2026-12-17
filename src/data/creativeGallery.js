@@ -49,8 +49,8 @@ export const creativeStudioContent = {
     videoSection: {
       heading: "A. Video Editing",
       subheading: "Interviews, short-form reels, and brand storytelling.",
-      missingVideoNote: "YouTube Unlisted link or video file ready to be added",
-      openModalLabel: "Watch Reel",
+      missingVideoNote: "Missing direct video file:",
+      openModalLabel: "Enlarge Reel",
       playVideoLabel: "Play Video",
       microTrottoir: {
         title: "University French Class — Micro-trottoir",
@@ -200,8 +200,8 @@ export const creativeStudioContent = {
     videoSection: {
       heading: "A. Montage Vidéo",
       subheading: "Micro-trottoir, reels verticaux et narration visuelle de marque.",
-      missingVideoNote: "Lien YouTube Non Répertorié ou vidéo prêt à être ajouté",
-      openModalLabel: "Voir le Reel",
+      missingVideoNote: "Fichier vidéo direct manquant :",
+      openModalLabel: "Agrandir Reel",
       playVideoLabel: "Lire la vidéo",
       microTrottoir: {
         title: "Cours de Français à l'Université — Micro-trottoir",

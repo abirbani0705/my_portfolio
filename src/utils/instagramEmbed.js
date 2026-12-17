@@ -3,7 +3,7 @@ let loadPromise = null;
 
 /**
  * Loads Instagram's official embed.js once per session (without duplicate script tags)
- * and asks window.instgrm.Embeds.process() to hydrate newly mounted blockquotes.
+ * and initializes visible Instagram blockquotes reliably inside open modals.
  */
 export function ensureInstagramEmbedProcessed() {
   if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -19,7 +19,10 @@ export function ensureInstagramEmbedProcessed() {
   };
 
   if (window.instgrm?.Embeds?.process) {
-    runProcess();
+    window.requestAnimationFrame(() => {
+      runProcess();
+      window.setTimeout(runProcess, 120);
+    });
     return;
   }
 
@@ -27,14 +30,15 @@ export function ensureInstagramEmbedProcessed() {
     loadPromise = new Promise((resolve) => {
       const existing = document.querySelector(`script[src="${INSTAGRAM_EMBED_SCRIPT_SRC}"]`);
       if (existing) {
-        existing.addEventListener(
-          "load",
-          () => {
-            runProcess();
-            resolve();
-          },
-          { once: true }
-        );
+        const finalize = () => {
+          window.requestAnimationFrame(runProcess);
+          resolve();
+        };
+        if (window.instgrm?.Embeds?.process) {
+          finalize();
+        } else {
+          existing.addEventListener("load", finalize, { once: true });
+        }
         return;
       }
 
@@ -42,13 +46,18 @@ export function ensureInstagramEmbedProcessed() {
       script.src = INSTAGRAM_EMBED_SCRIPT_SRC;
       script.async = true;
       script.onload = () => {
-        runProcess();
+        window.requestAnimationFrame(() => {
+          runProcess();
+          window.setTimeout(runProcess, 120);
+        });
         resolve();
       };
       script.onerror = () => resolve();
       document.body.appendChild(script);
     });
   } else {
-    loadPromise.then(runProcess);
+    loadPromise.then(() => {
+      window.requestAnimationFrame(runProcess);
+    });
   }
 }
