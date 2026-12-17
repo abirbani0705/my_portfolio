@@ -2313,10 +2313,17 @@ svg {
   padding: 18px 22px;
 }
 
+.reel-lightbox-card.is-horizontal {
+  max-width: 780px;
+}
+
 .reel-lightbox-stage {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
 }
 
 .reel-lightbox-video {
@@ -2326,6 +2333,145 @@ svg {
   aspect-ratio: 9 / 16;
   border-radius: 14px;
   background: #230911;
+}
+
+/* Interactive Cover Card for External Embeds (Instagram / YouTube / LinkedIn) */
+.creative-embed-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 18px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--warm-cream);
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 215, 231, 0.24), transparent 65%),
+    linear-gradient(160deg, #431623 0%, #2b0c16 100%);
+  transition: transform 0.24s var(--ease-smooth), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+.creative-embed-cover:hover {
+  transform: translateY(-3px);
+  border-color: var(--coral-pink);
+  box-shadow: 0 16px 32px rgba(43, 12, 22, 0.3);
+}
+
+.embed-cover-badge {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 215, 231, 0.18);
+  color: var(--baby-pink);
+  border: 1px solid rgba(255, 215, 231, 0.3);
+}
+
+.embed-cover-play {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--baby-pink);
+  color: var(--wine-deep);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s var(--ease-smooth), background-color 0.2s ease;
+}
+
+.creative-embed-cover:hover .embed-cover-play {
+  transform: scale(1.08);
+  background: var(--coral-pink);
+}
+
+.embed-cover-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--warm-cream);
+}
+
+.embed-cover-action {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--soft-gold);
+}
+
+/* Embedded Media Shells (Instagram / YouTube / LinkedIn) */
+.embed-frame-shell {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #140509;
+  border: 1px solid rgba(67, 22, 35, 0.22);
+}
+
+.embed-frame-shell.orientation-vertical {
+  aspect-ratio: 9 / 16;
+  height: min(68vh, 560px);
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.embed-frame-shell.orientation-horizontal {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.embed-linkedin-shell {
+  width: 100%;
+  aspect-ratio: 504 / 399;
+  max-height: 62vh;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(67, 22, 35, 0.22);
+}
+
+.embed-iframe-player {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.embed-instagram-shell {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.embed-instagram-shell .instagram-media {
+  width: 100% !important;
+  min-width: 280px !important;
+  max-width: 390px !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+
+.embed-fallback-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--wine-red);
+  color: var(--baby-pink);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 /* B. Graphic Design — Full-Width Rows + True Ratios + Transparent Frames */

@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { ArrowRight, Film, Maximize2, X, ExternalLink } from "lucide-react";
+import { ArrowRight, Film, Maximize2, Play, X, ExternalLink } from "lucide-react";
 import { siteConfig } from "../data/siteConfig.js";
 import TiltSurface from "../components/TiltSurface.jsx";
 import RibbonBowDivider from "../components/RibbonBowDivider.jsx";
 import { BalloonWord } from "../components/BalloonTitleSvg.jsx";
+import EmbeddedMediaPlayer from "../components/EmbeddedMediaPlayer.jsx";
 
 function InstagramIcon() {
   return (
@@ -16,18 +17,23 @@ function InstagramIcon() {
 }
 
 function VideoSlot({
+  media,
   src,
   title,
   orientation = "vertical",
   missingText,
   onEnlarge,
   enlargeLabel,
+  playLabel = "Play Video",
 }) {
-  if (src) {
+  const localSrc = media?.localSrc || src || "";
+  const embed = media?.embed || null;
+
+  if (localSrc) {
     return (
       <div className={`creative-video-frame orientation-${orientation}`}>
         <video
-          src={src}
+          src={localSrc}
           controls
           playsInline
           preload="metadata"
@@ -46,6 +52,24 @@ function VideoSlot({
           </button>
         )}
       </div>
+    );
+  }
+
+  if (embed) {
+    return (
+      <button
+        type="button"
+        onClick={onEnlarge}
+        className={`creative-video-frame creative-embed-cover orientation-${orientation}`}
+        aria-label={`${playLabel}: ${title}`}
+      >
+        <span className="embed-cover-badge">{embed.label}</span>
+        <span className="embed-cover-play" aria-hidden="true">
+          <Play size={22} fill="currentColor" />
+        </span>
+        <span className="embed-cover-title">{title}</span>
+        <span className="embed-cover-action">{playLabel}</span>
+      </button>
     );
   }
 
@@ -147,10 +171,23 @@ export default function CreativeStudioSection({ t }) {
             <TiltSurface as="article" className="micro-trottoir-panel" maxTilt={2.0}>
               <div className="micro-video-col">
                 <VideoSlot
+                  media={videoSection.microTrottoir.videoMedia}
                   src={videoSection.microTrottoir.videoSrc}
                   title={videoSection.microTrottoir.title}
                   orientation="horizontal"
                   missingText={videoSection.missingVideoNote}
+                  enlargeLabel={videoSection.openModalLabel}
+                  playLabel={videoSection.playVideoLabel}
+                  onEnlarge={
+                    videoSection.microTrottoir.videoMedia?.hasPlayableMedia
+                      ? () =>
+                          setLightboxReel({
+                            title: videoSection.microTrottoir.title,
+                            media: videoSection.microTrottoir.videoMedia,
+                            orientation: "horizontal",
+                          })
+                      : undefined
+                  }
                 />
               </div>
               <div className="micro-copy-col">
@@ -184,12 +221,18 @@ export default function CreativeStudioSection({ t }) {
                 {videoSection.goraReels.items.map((reel) => (
                   <div key={reel.id} className="reel-card">
                     <VideoSlot
+                      media={reel.videoMedia}
                       src={reel.videoSrc}
                       title={reel.title}
                       orientation="vertical"
                       missingText={videoSection.missingVideoNote}
                       enlargeLabel={videoSection.openModalLabel}
-                      onEnlarge={reel.videoSrc ? () => setLightboxReel(reel) : undefined}
+                      playLabel={videoSection.openModalLabel}
+                      onEnlarge={
+                        reel.videoMedia?.hasPlayableMedia
+                          ? () => setLightboxReel({ ...reel, orientation: "vertical" })
+                          : undefined
+                      }
                     />
                     <span className="reel-caption">{reel.title}</span>
                   </div>
@@ -211,12 +254,18 @@ export default function CreativeStudioSection({ t }) {
                 {videoSection.freelanceReels.items.map((reel) => (
                   <div key={reel.id} className="reel-card">
                     <VideoSlot
+                      media={reel.videoMedia}
                       src={reel.videoSrc}
                       title={reel.title}
                       orientation="vertical"
                       missingText={videoSection.missingVideoNote}
                       enlargeLabel={videoSection.openModalLabel}
-                      onEnlarge={reel.videoSrc ? () => setLightboxReel(reel) : undefined}
+                      playLabel={videoSection.openModalLabel}
+                      onEnlarge={
+                        reel.videoMedia?.hasPlayableMedia
+                          ? () => setLightboxReel({ ...reel, orientation: "vertical" })
+                          : undefined
+                      }
                     />
                     <span className="reel-caption">{reel.title}</span>
                   </div>
@@ -377,17 +426,20 @@ export default function CreativeStudioSection({ t }) {
             <TiltSurface as="article" className="proud-panel" maxTilt={2.0}>
               <div className="proud-video-col">
                 <VideoSlot
+                  media={proudSection.videoMedia}
                   src={proudSection.videoSrc}
                   title={proudSection.subtitle}
                   orientation="vertical"
                   missingText={proudSection.missingVideoNote}
                   enlargeLabel={videoSection.openModalLabel}
+                  playLabel={videoSection.openModalLabel}
                   onEnlarge={
-                    proudSection.videoSrc
+                    proudSection.videoMedia?.hasPlayableMedia
                       ? () =>
                           setLightboxReel({
                             title: proudSection.subtitle,
-                            videoSrc: proudSection.videoSrc,
+                            media: proudSection.videoMedia,
+                            orientation: "vertical",
                           })
                       : undefined
                   }
@@ -437,7 +489,7 @@ export default function CreativeStudioSection({ t }) {
         </div>
       )}
 
-      {/* Viewport-Fitted Reel Lightbox Modal */}
+      {/* Viewport-Fitted Embed / Reel Lightbox Modal */}
       {lightboxReel && (
         <div
           className="modal-backdrop"
@@ -447,7 +499,11 @@ export default function CreativeStudioSection({ t }) {
             if (e.target === e.currentTarget) setLightboxReel(null);
           }}
         >
-          <div className="modal-card reel-lightbox-card">
+          <div
+            className={`modal-card reel-lightbox-card ${
+              lightboxReel.orientation === "horizontal" ? "is-horizontal" : ""
+            }`}
+          >
             <div className="modal-head">
               <h3>{lightboxReel.title}</h3>
               <button
@@ -460,12 +516,16 @@ export default function CreativeStudioSection({ t }) {
               </button>
             </div>
             <div className="reel-lightbox-stage">
-              <video
-                src={lightboxReel.videoSrc}
-                controls
-                playsInline
-                preload="metadata"
-                className="reel-lightbox-video"
+              <EmbeddedMediaPlayer
+                media={
+                  lightboxReel.media ||
+                  lightboxReel.videoMedia || {
+                    embed: null,
+                    localSrc: lightboxReel.videoSrc,
+                  }
+                }
+                title={lightboxReel.title}
+                orientation={lightboxReel.orientation || "vertical"}
               />
             </div>
           </div>

@@ -1,7 +1,7 @@
-import { getVideoByFolder } from "./videoAssets.js";
+import { getVideoAsset } from "./videoAssets.js";
 
-const rehlaVideo = getVideoByFolder("rehla", "rehla");
-const supertounsiVideo = getVideoByFolder("suppertounsi");
+const rehlaVideo = getVideoAsset("rehla", "rehla");
+const supertounsiVideo = getVideoAsset("suppertounsi");
 
 import gns3_1 from "../../screenshots_vds/gns3/Screenshot 2026-12-16 001718.png";
 import gns3_2 from "../../screenshots_vds/gns3/Screenshot 2026-12-16 001744.png";
@@ -56,7 +56,8 @@ export const workContent = {
           "Designed and implemented full-stack modules across both PHP/Symfony (Doctrine ORM) and JavaFX clients while maintaining consistent data modeling on the shared MySQL database.",
         technologies: ["Java", "JavaFX", "PHP", "Symfony 6.4", "MySQL", "Doctrine ORM"],
         resourceType: "video",
-        videoSrc: rehlaVideo,
+        videoMedia: rehlaVideo,
+        videoSrc: rehlaVideo.localSrc,
         screenshots: [],
         repoUrl: "",
       },
@@ -99,7 +100,8 @@ export const workContent = {
           "Developed mobile application screens, integrated backend API requests, and validated REST endpoints with Apidog and phpMyAdmin/XAMPP.",
         technologies: ["React Native", "Expo SDK 54", "Spring Boot", "MySQL", "Apidog"],
         resourceType: "video",
-        videoSrc: supertounsiVideo,
+        videoMedia: supertounsiVideo,
+        videoSrc: supertounsiVideo.localSrc,
         screenshots: [],
         repoUrl: "",
       },
@@ -221,7 +223,8 @@ export const workContent = {
           "Développement des modules web PHP/Symfony (Doctrine ORM) et desktop JavaFX connectés à la base de données MySQL partagée.",
         technologies: ["Java", "JavaFX", "PHP", "Symfony 6.4", "MySQL", "Doctrine ORM"],
         resourceType: "video",
-        videoSrc: rehlaVideo,
+        videoMedia: rehlaVideo,
+        videoSrc: rehlaVideo.localSrc,
         screenshots: [],
         repoUrl: "",
       },
@@ -264,7 +267,8 @@ export const workContent = {
           "Développement des écrans mobiles, intégration des appels API REST et validation fonctionnelle sous Apidog et phpMyAdmin/XAMPP.",
         technologies: ["React Native", "Expo SDK 54", "Spring Boot", "MySQL", "Apidog"],
         resourceType: "video",
-        videoSrc: supertounsiVideo,
+        videoMedia: supertounsiVideo,
+        videoSrc: supertounsiVideo.localSrc,
         screenshots: [],
         repoUrl: "",
       },

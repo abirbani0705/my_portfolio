@@ -1,16 +1,16 @@
-import { getVideoByFolder } from "./videoAssets.js";
+import { getVideoAsset } from "./videoAssets.js";
 
-const microtrotVideo = getVideoByFolder("micro trotoir", "microtrotoff");
+const microtrotVideo = getVideoAsset("micro trotoir", "microtrotoff");
 
-const goraReel1 = getVideoByFolder("reelsgora", "gorareel1");
-const goraReel2 = getVideoByFolder("reelsgora", "gorareel2");
-const goraReel3 = getVideoByFolder("reelsgora", "gorareel3");
+const goraReel1 = getVideoAsset("reelsgora", "gorareel1");
+const goraReel2 = getVideoAsset("reelsgora", "gorareel2");
+const goraReel3 = getVideoAsset("reelsgora", "gorareel3");
 
-const freelanceReel1 = getVideoByFolder("freelancereels", "freelance1");
-const freelanceReel2 = getVideoByFolder("freelancereels", "freelance2");
-const freelanceReel3 = getVideoByFolder("freelancereels", "freelance3");
+const freelanceReel1 = getVideoAsset("freelancereels", "freelance1");
+const freelanceReel2 = getVideoAsset("freelancereels", "freelance2");
+const freelanceReel3 = getVideoAsset("freelancereels", "freelance3");
 
-const proudVideo = getVideoByFolder("THINGS I'M PROUD OF");
+const proudVideo = getVideoAsset("THINGS I'M PROUD OF");
 
 import perfum1 from "../../screenshots_vds/perfums/Screenshot 2026-12-16 005309.png";
 import perfum2 from "../../screenshots_vds/perfums/Screenshot 2026-12-16 005316.png";
@@ -49,13 +49,15 @@ export const creativeStudioContent = {
     videoSection: {
       heading: "A. Video Editing",
       subheading: "Interviews, short-form reels, and brand storytelling.",
-      missingVideoNote: "MP4 Reel file ready to be added from screenshots_vds",
-      openModalLabel: "Enlarge Reel",
+      missingVideoNote: "YouTube Unlisted link or video file ready to be added",
+      openModalLabel: "Watch Reel",
+      playVideoLabel: "Play Video",
       microTrottoir: {
         title: "University French Class — Micro-trottoir",
         description:
           "Street-interview style video produced for a university French class — organizing the concept, preparing interview questions, directing shoots, and editing the final cut.",
-        videoSrc: microtrotVideo,
+        videoMedia: microtrotVideo,
+        videoSrc: microtrotVideo.localSrc,
       },
       goraReels: {
         heading: "GORA — Three Reels",
@@ -63,9 +65,9 @@ export const creativeStudioContent = {
         instagramLabel: "GORA – View Instagram",
         instagramUrl: GORA_INSTAGRAM_URL,
         items: [
-          { id: "gora-1", title: "GORA Reel 01", videoSrc: goraReel1 },
-          { id: "gora-2", title: "GORA Reel 02", videoSrc: goraReel2 },
-          { id: "gora-3", title: "GORA Reel 03", videoSrc: goraReel3 },
+          { id: "gora-1", title: "GORA Reel 01", videoMedia: goraReel1, videoSrc: goraReel1.localSrc },
+          { id: "gora-2", title: "GORA Reel 02", videoMedia: goraReel2, videoSrc: goraReel2.localSrc },
+          { id: "gora-3", title: "GORA Reel 03", videoMedia: goraReel3, videoSrc: goraReel3.localSrc },
         ],
       },
       freelanceReels: {
@@ -73,9 +75,9 @@ export const creativeStudioContent = {
         subtitle: "Selected vertical video edits for independent projects.",
         badge: "FREELANCE PRODUCTION",
         items: [
-          { id: "fl-1", title: "Freelance Reel 01", videoSrc: freelanceReel1 },
-          { id: "fl-2", title: "Freelance Reel 02", videoSrc: freelanceReel2 },
-          { id: "fl-3", title: "Freelance Reel 03", videoSrc: freelanceReel3 },
+          { id: "fl-1", title: "Freelance Reel 01", videoMedia: freelanceReel1, videoSrc: freelanceReel1.localSrc },
+          { id: "fl-2", title: "Freelance Reel 02", videoMedia: freelanceReel2, videoSrc: freelanceReel2.localSrc },
+          { id: "fl-3", title: "Freelance Reel 03", videoMedia: freelanceReel3, videoSrc: freelanceReel3.localSrc },
         ],
       },
     },
@@ -180,8 +182,9 @@ export const creativeStudioContent = {
       description:
         "I organized a hands-on bracelet-making workshop for students like me — creating a welcoming creative pause where participants could design, assemble, and leave with handmade pieces of their own.",
       highlights: ["Student Community", "Hands-on Craft", "Creative Workshop"],
-      videoSrc: proudVideo,
-      missingVideoNote: "Workshop vlog MP4 ready to be added",
+      videoMedia: proudVideo,
+      videoSrc: proudVideo.localSrc,
+      missingVideoNote: "Instagram Reel linked cleanly",
     },
   },
   fr: {
@@ -197,13 +200,15 @@ export const creativeStudioContent = {
     videoSection: {
       heading: "A. Montage Vidéo",
       subheading: "Micro-trottoir, reels verticaux et narration visuelle de marque.",
-      missingVideoNote: "Fichier vidéo MP4 prêt à être ajouté depuis screenshots_vds",
-      openModalLabel: "Agrandir le Reel",
+      missingVideoNote: "Lien YouTube Non Répertorié ou vidéo prêt à être ajouté",
+      openModalLabel: "Voir le Reel",
+      playVideoLabel: "Lire la vidéo",
       microTrottoir: {
         title: "Cours de Français à l'Université — Micro-trottoir",
         description:
           "Vidéo de type micro-trottoir réalisée pour un cours de français universitaire : organisation du concept, préparation des questions d'entretien et montage complet.",
-        videoSrc: microtrotVideo,
+        videoMedia: microtrotVideo,
+        videoSrc: microtrotVideo.localSrc,
       },
       goraReels: {
         heading: "GORA — Trois Reels",
@@ -211,9 +216,9 @@ export const creativeStudioContent = {
         instagramLabel: "GORA – Voir Instagram",
         instagramUrl: GORA_INSTAGRAM_URL,
         items: [
-          { id: "gora-1", title: "Reel GORA 01", videoSrc: goraReel1 },
-          { id: "gora-2", title: "Reel GORA 02", videoSrc: goraReel2 },
-          { id: "gora-3", title: "Reel GORA 03", videoSrc: goraReel3 },
+          { id: "gora-1", title: "Reel GORA 01", videoMedia: goraReel1, videoSrc: goraReel1.localSrc },
+          { id: "gora-2", title: "Reel GORA 02", videoMedia: goraReel2, videoSrc: goraReel2.localSrc },
+          { id: "gora-3", title: "Reel GORA 03", videoMedia: goraReel3, videoSrc: goraReel3.localSrc },
         ],
       },
       freelanceReels: {
@@ -221,9 +226,9 @@ export const creativeStudioContent = {
         subtitle: "Sélection de montages verticaux pour des projets indépendants.",
         badge: "PRODUCTION FREELANCE",
         items: [
-          { id: "fl-1", title: "Reel Freelance 01", videoSrc: freelanceReel1 },
-          { id: "fl-2", title: "Reel Freelance 02", videoSrc: freelanceReel2 },
-          { id: "fl-3", title: "Reel Freelance 03", videoSrc: freelanceReel3 },
+          { id: "fl-1", title: "Reel Freelance 01", videoMedia: freelanceReel1, videoSrc: freelanceReel1.localSrc },
+          { id: "fl-2", title: "Reel Freelance 02", videoMedia: freelanceReel2, videoSrc: freelanceReel2.localSrc },
+          { id: "fl-3", title: "Reel Freelance 03", videoMedia: freelanceReel3, videoSrc: freelanceReel3.localSrc },
         ],
       },
     },
@@ -328,8 +333,9 @@ export const creativeStudioContent = {
       description:
         "J'ai organisé un atelier pratique de création de bracelets pour des étudiants comme moi — un moment convivial, créatif et participatif autour du fait main.",
       highlights: ["Communauté Étudiante", "Création Manuelle", "Atelier Créatif"],
-      videoSrc: proudVideo,
-      missingVideoNote: "Vidéo vlog de l'atelier prête à être ajoutée",
+      videoMedia: proudVideo,
+      videoSrc: proudVideo.localSrc,
+      missingVideoNote: "Reel Instagram prêt à être lu",
     },
   },
 };

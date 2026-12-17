@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { X, Film, Images, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import EmbeddedMediaPlayer from "./EmbeddedMediaPlayer.jsx";
 
 function GitHubSmallIcon() {
   return (
@@ -30,7 +31,12 @@ export default function ProjectDetailModal({ project, t, onClose }) {
   if (!project) return null;
 
   const hasLiveDemo = Boolean(project.liveDemoUrl);
-  const hasVideo = project.resourceType === "video" && Boolean(project.videoSrc);
+  const videoMedia =
+    project.videoMedia ||
+    (project.videoSrc
+      ? { embed: null, localSrc: project.videoSrc, hasPlayableMedia: true }
+      : null);
+  const hasVideo = project.resourceType === "video" && Boolean(videoMedia?.hasPlayableMedia);
   const hasScreenshots =
     project.resourceType === "screenshots" &&
     Array.isArray(project.screenshots) &&
@@ -161,12 +167,10 @@ export default function ProjectDetailModal({ project, t, onClose }) {
         {/* Expanded Real Media Area inside Modal */}
         {showMedia && hasVideo && (
           <div className="modal-media-viewer">
-            <video
-              src={project.videoSrc}
-              controls
-              playsInline
-              preload="metadata"
-              className="modal-project-video"
+            <EmbeddedMediaPlayer
+              media={videoMedia}
+              title={project.name}
+              orientation="horizontal"
             />
           </div>
         )}
