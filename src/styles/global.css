@@ -1955,8 +1955,8 @@ svg {
   position: relative;
   z-index: 4;
   align-self: center;
-  width: clamp(88px, 9.6vw, 122px);
-  margin: 4px -2px 0;
+  width: clamp(142px, 14.8vw, 192px);
+  margin: 2px -4px 0;
   pointer-events: none;
 }
 
@@ -2829,7 +2829,7 @@ svg {
   }
 
   .cs-cell-sticker {
-    width: clamp(72px, 16vw, 96px);
+    width: clamp(106px, 20vw, 142px);
   }
 
   .balloon-word-svg {
@@ -2886,7 +2886,7 @@ svg {
   }
 
   .cs-cell-sticker {
-    width: 66px;
+    width: 96px;
   }
 
   .balloon-word-svg {
