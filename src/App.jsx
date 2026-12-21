@@ -128,15 +128,17 @@ export default function App() {
     }
   }, []);
 
+  // Language-Aware CV Download (EN -> CV_Abir_Bani_EN.pdf, FR -> Abir_Bani_CV_FR.pdf)
   const handleDownloadCv = useCallback(async () => {
+    const cvAsset = siteConfig.cvFiles[lang] || siteConfig.cvFiles.en;
     setCheckingCv(true);
     try {
-      const res = await fetch(siteConfig.cvPath, { method: "HEAD" });
+      const res = await fetch(cvAsset.path, { method: "HEAD" });
       const contentType = res.headers.get("content-type") || "";
       if (res.ok && contentType.toLowerCase().includes("pdf")) {
         const link = document.createElement("a");
-        link.href = siteConfig.cvPath;
-        link.download = siteConfig.cvFileName;
+        link.href = cvAsset.path;
+        link.download = cvAsset.fileName;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -149,7 +151,7 @@ export default function App() {
     } finally {
       setCheckingCv(false);
     }
-  }, [showCvFeedback, t.hero.cvDownloadNote, t.hero.cvMissingNote]);
+  }, [lang, showCvFeedback, t.hero.cvDownloadNote, t.hero.cvMissingNote]);
 
   return (
     <div className="portfolio-app">
@@ -186,7 +188,7 @@ export default function App() {
 
         <EducationSection t={edu} />
 
-        <CreativeStudioSection t={creative} />
+        <CreativeStudioSection t={creative} lang={lang} />
 
         <ContactSection t={t.contact} />
       </main>

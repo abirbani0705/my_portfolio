@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight, Film, Maximize2, X, ExternalLink } from "lucide-react";
 import { siteConfig } from "../data/siteConfig.js";
+import { getCreativeVideoCatalog } from "../data/videoCatalog.js";
 import TiltSurface from "../components/TiltSurface.jsx";
 import RibbonBowDivider from "../components/RibbonBowDivider.jsx";
 import { BalloonWord } from "../components/BalloonTitleSvg.jsx";
 import EmbeddedMediaPlayer from "../components/EmbeddedMediaPlayer.jsx";
+import CoverVideoCard from "../components/CoverVideoCard.jsx";
 
 function InstagramIcon() {
   return (
@@ -29,6 +31,16 @@ function VideoSlot({
   const embed = media?.embed || null;
   const expectedFile = media?.expectedFileName || "";
 
+  // Pause any other playing inline video when the visitor plays this Reel
+  const handleInlinePlay = (e) => {
+    const current = e.currentTarget;
+    document.querySelectorAll("video.creative-video-player").forEach((el) => {
+      if (el !== current && !el.paused) {
+        el.pause();
+      }
+    });
+  };
+
   // Mode 1 (Default Card View): Native HTML5 <video> paused on frame 1 with inline Play/Pause
   if (directSrc) {
     return (
@@ -38,6 +50,7 @@ function VideoSlot({
           controls
           playsInline
           preload="metadata"
+          onPlay={handleInlinePlay}
           aria-label={title}
           className="creative-video-player"
         />
@@ -107,10 +120,24 @@ function VideoSlot({
   );
 }
 
-export default function CreativeStudioSection({ t }) {
+export default function CreativeStudioSection({ t, lang = "en" }) {
   const [lightboxImg, setLightboxImg] = useState(null);
   const [lightboxReel, setLightboxReel] = useState(null);
   const { videoSection, graphicSection, proudSection } = t;
+  const catalog = getCreativeVideoCatalog(lang);
+  const closeVideoLabel = lang === "fr" ? "Fermer" : "Close";
+
+  const openInstagramModal = (item) => {
+    const igEmbed = item.instagramEmbed || item.embed;
+    setLightboxReel({
+      title: item.title,
+      orientation: item.orientation || "vertical",
+      media: {
+        embed: igEmbed,
+        directSrc: item.directSrc,
+      },
+    });
+  };
 
   useEffect(() => {
     if (!lightboxImg && !lightboxReel) return undefined;
@@ -192,33 +219,19 @@ export default function CreativeStudioSection({ t }) {
               <p>{videoSection.subheading}</p>
             </header>
 
-            {/* 1. University French class – Micro-trottoir (Horizontal MP4) */}
+            {/* 1. University French class – Micro-trottoir (Cover -> Playable Video) */}
             <TiltSurface as="article" className="micro-trottoir-panel" maxTilt={2.0}>
               <div className="micro-video-col">
-                <VideoSlot
-                  media={videoSection.microTrottoir.videoMedia}
-                  src={videoSection.microTrottoir.videoSrc}
-                  title={videoSection.microTrottoir.title}
-                  orientation="horizontal"
-                  missingText={videoSection.missingVideoNote}
-                  enlargeLabel={videoSection.openModalLabel}
+                <CoverVideoCard
+                  item={catalog.microTrottoir}
                   playLabel={videoSection.playVideoLabel}
-                  onEnlarge={
-                    videoSection.microTrottoir.videoMedia?.hasPlayableMedia
-                      ? () =>
-                          setLightboxReel({
-                            title: videoSection.microTrottoir.title,
-                            media: videoSection.microTrottoir.videoMedia,
-                            orientation: "horizontal",
-                          })
-                      : undefined
-                  }
+                  closeVideoLabel={closeVideoLabel}
                 />
               </div>
               <div className="micro-copy-col">
                 <span className="cs-badge-soft">01 · MICRO-TROTTOIR</span>
-                <h4>{videoSection.microTrottoir.title}</h4>
-                <p>{videoSection.microTrottoir.description}</p>
+                <h4>{catalog.microTrottoir.title}</h4>
+                <p>{catalog.microTrottoir.description}</p>
               </div>
             </TiltSurface>
 
@@ -243,21 +256,14 @@ export default function CreativeStudioSection({ t }) {
               </div>
 
               <div className="reels-three-grid">
-                {videoSection.goraReels.items.map((reel) => (
+                {catalog.goraReels.map((reel) => (
                   <div key={reel.id} className="reel-card">
-                    <VideoSlot
-                      media={reel.videoMedia}
-                      src={reel.videoSrc}
-                      title={reel.title}
-                      orientation="vertical"
-                      missingText={videoSection.missingVideoNote}
+                    <CoverVideoCard
+                      item={reel}
+                      playLabel={videoSection.playVideoLabel}
+                      closeVideoLabel={closeVideoLabel}
                       enlargeLabel={videoSection.openModalLabel}
-                      playLabel={videoSection.openModalLabel}
-                      onEnlarge={
-                        reel.videoMedia?.hasPlayableMedia
-                          ? () => setLightboxReel({ ...reel, orientation: "vertical" })
-                          : undefined
-                      }
+                      onEnlargeInstagram={openInstagramModal}
                     />
                     <span className="reel-caption">{reel.title}</span>
                   </div>
@@ -276,21 +282,12 @@ export default function CreativeStudioSection({ t }) {
               </div>
 
               <div className="reels-three-grid">
-                {videoSection.freelanceReels.items.map((reel) => (
+                {catalog.freelanceReels.map((reel) => (
                   <div key={reel.id} className="reel-card">
-                    <VideoSlot
-                      media={reel.videoMedia}
-                      src={reel.videoSrc}
-                      title={reel.title}
-                      orientation="vertical"
-                      missingText={videoSection.missingVideoNote}
-                      enlargeLabel={videoSection.openModalLabel}
-                      playLabel={videoSection.openModalLabel}
-                      onEnlarge={
-                        reel.videoMedia?.hasPlayableMedia
-                          ? () => setLightboxReel({ ...reel, orientation: "vertical" })
-                          : undefined
-                      }
+                    <CoverVideoCard
+                      item={reel}
+                      playLabel={videoSection.playVideoLabel}
+                      closeVideoLabel={closeVideoLabel}
                     />
                     <span className="reel-caption">{reel.title}</span>
                   </div>
@@ -445,36 +442,24 @@ export default function CreativeStudioSection({ t }) {
           </div>
 
           {/* =====================================================
-              C. THINGS I'M PROUD OF
+              C. SOMETHING I'M PROUD OF
               ===================================================== */}
           <div className="creative-subsection">
             <TiltSurface as="article" className="proud-panel" maxTilt={2.0}>
               <div className="proud-video-col">
-                <VideoSlot
-                  media={proudSection.videoMedia}
-                  src={proudSection.videoSrc}
-                  title={proudSection.subtitle}
-                  orientation="vertical"
-                  missingText={proudSection.missingVideoNote}
+                <CoverVideoCard
+                  item={catalog.proudVideo}
+                  playLabel={videoSection.playVideoLabel}
+                  closeVideoLabel={closeVideoLabel}
                   enlargeLabel={videoSection.openModalLabel}
-                  playLabel={videoSection.openModalLabel}
-                  onEnlarge={
-                    proudSection.videoMedia?.hasPlayableMedia
-                      ? () =>
-                          setLightboxReel({
-                            title: proudSection.subtitle,
-                            media: proudSection.videoMedia,
-                            orientation: "vertical",
-                          })
-                      : undefined
-                  }
+                  onEnlargeInstagram={openInstagramModal}
                 />
               </div>
 
               <div className="proud-copy-col">
                 <span className="cs-badge-soft">COMMUNITY &amp; CRAFT</span>
                 <h3 className="proud-heading">{proudSection.heading}</h3>
-                <h4>{proudSection.subtitle}</h4>
+                <h4>{catalog.proudVideo.title}</h4>
                 <p>{proudSection.description}</p>
                 <ul className="proud-tags">
                   {proudSection.highlights.map((tag) => (
@@ -525,9 +510,8 @@ export default function CreativeStudioSection({ t }) {
           }}
         >
           <div
-            className={`modal-card reel-lightbox-card ${
-              lightboxReel.orientation === "horizontal" ? "is-horizontal" : ""
-            }`}
+            className={`modal-card reel-lightbox-card ${lightboxReel.orientation === "horizontal" ? "is-horizontal" : ""
+              }`}
           >
             <div className="modal-head">
               <h3>{lightboxReel.title}</h3>

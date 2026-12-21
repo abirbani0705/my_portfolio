@@ -12,8 +12,18 @@ export const siteConfig = {
   email: "abirbanipro@gmail.com",
   photoSrc: abirHeroPhoto,
   creativePhotoSrc: abirCreativePhoto,
-  cvPath: "/assets/cv/Abir-Bani-CV.pdf",
-  cvFileName: "Abir-Bani-CV.pdf",
+  cvPath: "/assets/cv/CV_Abir_Bani_EN.pdf",
+  cvFileName: "CV_Abir_Bani_EN.pdf",
+  cvFiles: {
+    en: {
+      path: "/assets/cv/CV_Abir_Bani_EN.pdf",
+      fileName: "CV_Abir_Bani_EN.pdf",
+    },
+    fr: {
+      path: "/assets/cv/Abir_Bani_CV_FR.pdf",
+      fileName: "Abir_Bani_CV_FR.pdf",
+    },
+  },
   social: {
     linkedin: {
       label: "LinkedIn",

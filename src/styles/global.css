@@ -3100,3 +3100,108 @@ svg {
     transition: none !important;
   }
 }
+
+/* Cover-Image-Based Video Cards (COUV_PHOT) */
+.cover-thumb-trigger {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: #230911;
+  cursor: pointer;
+  overflow: hidden;
+  display: block;
+}
+
+.cover-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.42s var(--ease-smooth);
+}
+
+.orientation-horizontal .cover-thumb-img {
+  object-fit: contain;
+  background: #0d0807;
+}
+
+.cover-thumb-trigger:hover .cover-thumb-img {
+  transform: scale(1.045);
+}
+
+.cover-thumb-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(28, 7, 14, 0.48) 100%);
+  pointer-events: none;
+}
+
+.cover-play-pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.94);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 215, 231, 0.92);
+  color: #431623;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 26px rgba(15, 4, 8, 0.4);
+  opacity: 0.88;
+  transition: transform 0.24s var(--ease-smooth), opacity 0.22s ease, background-color 0.2s ease;
+}
+
+.cover-thumb-trigger:hover .cover-play-pill {
+  transform: translate(-50%, -50%) scale(1.08);
+  opacity: 1;
+  background: #FFFFFF;
+}
+
+.cover-player-toolbar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.cover-player-toolbar > * {
+  pointer-events: auto;
+}
+
+.cover-player-toolbar .reel-enlarge-btn {
+  position: static;
+}
+
+.cover-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 215, 231, 0.35);
+  background: rgba(43, 12, 22, 0.9);
+  color: #FFD7E7;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.cover-back-btn.is-youtube-corner {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+}

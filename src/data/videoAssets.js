@@ -1,11 +1,14 @@
 /**
  * Free External Embed + Direct Local/Hosted Video Resolver
  * --------------------------------------------------------
- * Supports two clean modes for Reels:
- * - directSrc: native HTML5 video file (local screenshots_vds/ in dev, or optional
- *   VITE_DIRECT_* direct video URL in production) for Mode 1 inline card playback.
- * - embed: official Instagram Reel / YouTube Unlisted / LinkedIn embed metadata for
- *   Mode 2 expanded modal view (and inline YouTube playback in production).
+ * Mode 1 (Default Gallery Cards):
+ *   - Uses `directSrc`: native local file in dev (`screenshots_vds/`) OR a
+ *     publicly accessible direct `.mp4`/`.mov`/`.webm` URL in production
+ *     via `DIRECT_VIDEO_URLS` (or `VITE_DIRECT_*` / `VITE_VIDEO_*` if direct).
+ *
+ * Mode 2 (Enlarge Reel / Modal View):
+ *   - Uses `embed`: official Instagram Reel / YouTube / LinkedIn embed.
+ *   - Instagram post URLs are NEVER passed into HTML5 <video src>.
  */
 const PRODUCTION_MEDIA_INPUTS = {
   // Engineering projects (LinkedIn official embeds)
@@ -16,15 +19,11 @@ const PRODUCTION_MEDIA_INPUTS = {
     import.meta.env.VITE_VIDEO_SUPERTOUNSI ||
     "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7496217547915128832?compact=1",
 
-  // Creative Studio — Official Instagram Reels
-  gorareel1:
-    import.meta.env.VITE_VIDEO_GORA_1 || "https://www.instagram.com/reels/DMx9QycNxJS/",
-  gorareel2:
-    import.meta.env.VITE_VIDEO_GORA_2 || "https://www.instagram.com/reels/DYadTnYtS48/",
-  gorareel3:
-    import.meta.env.VITE_VIDEO_GORA_3 || "https://www.instagram.com/reels/DYK7scdN-bI/",
-  "THINGS I'M PROUD OF":
-    import.meta.env.VITE_VIDEO_PROUD || "https://www.instagram.com/reels/DDIJpNDNhvB/",
+  // Creative Studio — Official Instagram Reel URLs (Mode 2 Expanded Modal ONLY)
+  gorareel1: "https://www.instagram.com/reels/DMx9QycNxJS/",
+  gorareel2: "https://www.instagram.com/reels/DYadTnYtS48/",
+  gorareel3: "https://www.instagram.com/reels/DYK7scdN-bI/",
+  "THINGS I'M PROUD OF": "https://www.instagram.com/reels/DDIJpNDNhvB/",
 
   // Creative Studio — YouTube (Unlisted / Shorts)
   microtrotoff: import.meta.env.VITE_VIDEO_MICROTROT || "https://youtu.be/PZWsEKdiXJY",
@@ -33,18 +32,35 @@ const PRODUCTION_MEDIA_INPUTS = {
   freelance3: import.meta.env.VITE_VIDEO_FREELANCE_3 || "https://youtube.com/shorts/ADZdh3k5rpQ",
 };
 
-// Optional direct HTML5 video URLs for production Mode 1 card playback
+function isDirectVideoFileUrl(url) {
+  if (!url || typeof url !== "string") return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  // Reject webpage embeds / non-file share URLs
+  if (/instagram\.com|youtube\.com|youtu\.be|linkedin\.com/i.test(trimmed)) return false;
+  return /^https?:\/\/.+/i.test(trimmed) || trimmed.startsWith("/");
+}
+
+// Publicly accessible direct MP4 / MOV URLs for production Mode 1 HTML5 <video>
 const DIRECT_VIDEO_URLS = {
   rehla: import.meta.env.VITE_DIRECT_REHLA || "",
   suppertounsi: import.meta.env.VITE_DIRECT_SUPERTOUNSI || "",
   microtrotoff: import.meta.env.VITE_DIRECT_MICROTROT || "",
-  gorareel1: import.meta.env.VITE_DIRECT_GORA_1 || "",
-  gorareel2: import.meta.env.VITE_DIRECT_GORA_2 || "",
-  gorareel3: import.meta.env.VITE_DIRECT_GORA_3 || "",
+  gorareel1:
+    import.meta.env.VITE_DIRECT_GORA_1 ||
+    (isDirectVideoFileUrl(import.meta.env.VITE_VIDEO_GORA_1) ? import.meta.env.VITE_VIDEO_GORA_1 : ""),
+  gorareel2:
+    import.meta.env.VITE_DIRECT_GORA_2 ||
+    (isDirectVideoFileUrl(import.meta.env.VITE_VIDEO_GORA_2) ? import.meta.env.VITE_VIDEO_GORA_2 : ""),
+  gorareel3:
+    import.meta.env.VITE_DIRECT_GORA_3 ||
+    (isDirectVideoFileUrl(import.meta.env.VITE_VIDEO_GORA_3) ? import.meta.env.VITE_VIDEO_GORA_3 : ""),
   freelance1: import.meta.env.VITE_DIRECT_FREELANCE_1 || "",
   freelance2: import.meta.env.VITE_DIRECT_FREELANCE_2 || "",
   freelance3: import.meta.env.VITE_DIRECT_FREELANCE_3 || "",
-  "THINGS I'M PROUD OF": import.meta.env.VITE_DIRECT_PROUD || "",
+  "THINGS I'M PROUD OF":
+    import.meta.env.VITE_DIRECT_PROUD ||
+    (isDirectVideoFileUrl(import.meta.env.VITE_VIDEO_PROUD) ? import.meta.env.VITE_VIDEO_PROUD : ""),
 };
 
 const EXPECTED_FILE_NAMES = {
@@ -78,7 +94,7 @@ export function parseMediaEmbed(rawInput) {
 
   const candidateUrl = trimmed.includes("<iframe") ? extractIframeSrc(trimmed) : trimmed;
 
-  // 1. Instagram Reels / Posts (used ONLY in Expanded Reel Modal)
+  // 1. Instagram Reels / Posts (Mode 2 Expanded Reel Modal ONLY)
   const igMatch = candidateUrl.match(
     /(?:https?:\/\/)?(?:www\.)?instagram\.com\/(?:[^/]+\/)?(reel|reels|p)\/([A-Za-z0-9_-]+)/i
   );
